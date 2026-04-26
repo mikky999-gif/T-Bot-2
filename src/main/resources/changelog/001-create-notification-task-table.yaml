@@ -1,0 +1,49 @@
+# db/changelog/001-create-notification-task-table.yaml
+
+databaseChangeLog:
+  - changeSet:
+      id: 1-create-notification-task-table
+      author: student
+      changes:
+        - createTable:
+            tableName: notification_task
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    primaryKeyName: pk_notification_task_id
+
+              - column:
+                  name: chat_id
+                  type: bigint
+
+              - column:
+                  name: task_text
+                  type: varchar(1024)
+                  constraints:
+                    nullable: false
+
+              - column:
+                  name: send_time
+                  type: timestamp without time zone
+
+              - column:
+                  name: sent_at
+                  type: timestamp without time zone
+
+              - column:
+                  name: is_sent
+                  type: boolean
+                  defaultValueBoolean: false
+
+              - column:
+                  name: created_at
+                  type: timestamp without time zone
+                  defaultValueComputed: CURRENT_TIMESTAMP
+
+              - column:
+                  name: updated_at
+                  type: timestamp without time zone
